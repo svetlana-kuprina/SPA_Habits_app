@@ -1,5 +1,5 @@
 from rest_framework import viewsets, request
-from rest_framework.generics import ListAPIView, CreateAPIView, UpdateAPIView, DestroyAPIView
+from rest_framework.generics import ListAPIView, CreateAPIView, UpdateAPIView, DestroyAPIView, RetrieveAPIView
 from rest_framework.permissions import IsAuthenticatedOrReadOnly, IsAuthenticated
 
 from habits.models import PleasantHabits, HealthyHabits
@@ -16,7 +16,7 @@ class PleasantHabitsViewSet(viewsets.ModelViewSet):
     pagination_class = CustomPagination
 
     def get_queryset(self):
-        return HealthyHabits.objects.filter(owner=self.request.user)
+        return PleasantHabits.objects.filter(owner=self.request.user)
 
     def perform_create(self, serializer):
         habits = serializer.save()
@@ -37,7 +37,7 @@ class HealthyHabitsList(ListAPIView):
         return HealthyHabits.objects.filter(owner=self.request.user)
 
 
-class HealthyHabitsDetail(ListAPIView):
+class HealthyHabitsDetail(RetrieveAPIView):
     queryset = HealthyHabits.objects.all()
     serializer_class = HealthyHabitsSerializer
     permission_classes = (IsAuthenticated, IsOwner,)
@@ -47,9 +47,8 @@ class HealthyHabitsCreateView(CreateAPIView):
     serializer_class = HealthyHabitsSerializer
 
     def perform_create(self, serializer):
-        course = serializer.save()
-        course.owner = self.request.user
-        course.save()
+        serializer.save(owner=self.request.user)
+
 
 class HealthyHabitsUpdateView(UpdateAPIView):
     queryset = HealthyHabits.objects.all()

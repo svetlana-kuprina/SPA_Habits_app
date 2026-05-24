@@ -8,7 +8,7 @@ from habits.views import PleasantHabitsViewSet, HealthyHabitsList, HealthyHabits
 app_name = HabitsConfig.name
 
 router = SimpleRouter()
-router.register("pl_habits", PleasantHabitsViewSet)
+router.register("pl_habits", PleasantHabitsViewSet, basename="pl_habits")
 
 urlpatterns = [
     path("heal_habits/", HealthyHabitsList.as_view(), name="heal_habits_list"),
