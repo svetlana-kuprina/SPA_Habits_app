@@ -46,7 +46,10 @@ class HealthyHabits(models.Model):
                                         verbose_name="Приятная привычка или вознаграждение",
                                         help_text="Укажите приятную привычку или вознаграждение")
 
-    period_days = models.PositiveIntegerField(default=1, help_text="Периодичность в днях (например, 1 = раз в неделю)")
+    period_days = models.PositiveIntegerField(default=1, validators=[
+        MinValueValidator(1, message="Периодичность в днях должна быть минимум 1 день"),
+        MaxValueValidator(7, message="Периодичность в днях не может превышать 7 дней в неделю")
+    ], help_text="Периодичность в днях (например, 1 = раз в неделю)")
 
     execution_time = models.PositiveSmallIntegerField(default=30, validators=[
         MinValueValidator(1, message="Время выполнения должно быть минимум 1 секунду"),

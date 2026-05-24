@@ -32,6 +32,7 @@ INSTALLED_APPS = [
     'django_celery_beat',
     'users',
     'habits',
+    'corsheaders',
 ]
 
 MIDDLEWARE = [
@@ -42,6 +43,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    'corsheaders.middleware.CorsMiddleware'
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -152,7 +154,7 @@ LOGIN_REDIRECT_URL = "/"
 LOGOUT_REDIRECT_URL = "/"
 
 SIMPLE_JWT = {
-    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=5),
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=150),
     "REFRESH_TOKEN_LIFETIME": timedelta(days=1),
 }
 
@@ -195,9 +197,19 @@ CELERY_TASK_TIME_LIMIT = 30 * 60
 
 # Настройки для Celery
 CELERY_BEAT_SCHEDULE = {
-    'deactivate_users': {
-        'task': 'lms.tasks.deactivate_users',  # Путь к задаче
-        'schedule': timedelta(minutes=60),  # Расписание выполнения задачи (например, каждые 60 минут)
+    'telegramm_habits_task': {
+        'task': 'habits.tasks.telegramm_habits_task',  # Путь к задаче
+        'schedule': timedelta(days=1),  # Расписание выполнения задачи (например, каждый день)
     },
 }
+TELEGRAM_BOT_TOKEN=os.getenv("TELEGRAM_BOT_TOKEN")
 
+CORS_ALLOWED_ORIGINS = ['http://127.0.0.1:8000',  # Замените на адрес вашего фронтенд-сервера
+]
+
+CSRF_TRUSTED_ORIGINS = [
+     'http://127.0.0.1:8000',
+    #  Замените на адрес вашего фронтенд-сервера
+    # и добавьте адрес бэкенд-сервера
+]
+CORS_ALLOW_ALL_ORIGINS = False
