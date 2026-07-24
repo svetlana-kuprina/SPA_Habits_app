@@ -19,4 +19,3 @@ def telegramm_habits_task():
         }
 
         requests.get(f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage", params=params)
-

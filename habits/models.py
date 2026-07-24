@@ -54,8 +54,7 @@ class HealthyHabits(models.Model):
     execution_time = models.PositiveSmallIntegerField(default=30, validators=[
         MinValueValidator(1, message="Время выполнения должно быть минимум 1 секунду"),
         MaxValueValidator(120, message="Время выполнения не может превышать 120 секунд (2 минуты)")
-    ],
-                                                      help_text="Время выполнения в секундах (макс. 120 сек)")
+    ], help_text="Время выполнения в секундах (макс. 120 сек)")
 
     publicity = models.BooleanField(default=False, verbose_name="Публичность",
                                     help_text="Признак публичности")
