@@ -47,7 +47,7 @@ jobs:
 
       - name: Create .env file
         run: |
-          echo "SECRET_KEY=${{ secrets.DJANGO_SECRET_KEY }}" >> .env
+          echo "DJANGO_SECRET_KEY=${{ secrets.DJANGO_SECRET_KEY }}" >> .env
           echo "DEBUG=True" >> .env
           echo "DATABASE_URL=sqlite:///db.sqlite3" >> .env
           echo "DATABASE_USER=${{ secrets.DATABASE_USER }}" >> .env
@@ -156,7 +156,7 @@ jobs:
           
                 # Создаем .env файл
           
-                echo "SECRET_KEY=${{ secrets.DJANGO_SECRET_KEY }}" >> .env
+                echo "DJANGO_SECRET_KEY=${{ secrets.DJANGO_SECRET_KEY }}" >> .env
                 echo "DEBUG=False" >> .env
                 echo "DATABASE_NAME=${{ secrets.DATABASE_NAME }}" >> .env
                 echo "DATABASE_USER=${{ secrets.DATABASE_USER }}" >> .env
