@@ -3,13 +3,14 @@ from habits.models import PleasantHabits, HealthyHabits
 
 
 class PleasantHabitsSerializer(serializers.ModelSerializer):
-    """Сериалайзер """
+    """Сериалайзер PleasantHabits"""
     class Meta:
         model = PleasantHabits
         fields = '__all__'
 
-class HealthyHabitsSerializer(serializers.ModelSerializer):
 
+class HealthyHabitsSerializer(serializers.ModelSerializer):
+    """Сериалайзер HealthyHabits"""
     class Meta:
         model = HealthyHabits
         fields = '__all__'

@@ -11,8 +11,8 @@ class PleasantHabitsTest(APITestCase):
 
     def setUp(self):
         self.user = CustomUser.objects.create(username='test', email="test@test.ru", password='123')
-        self.pleasant = PleasantHabits.objects.create(action="Пить кофе с конфеткой", habit_award=True, publicity=False,
-                                                      owner=self.user)
+        self.pleasant = PleasantHabits.objects.create(action="Пить кофе с конфеткой", habit_award=True,
+                                                      publicity=False, owner=self.user)
         self.client.force_authenticate(user=self.user)
 
     def test_pleasant_habits_detail(self):
@@ -25,7 +25,6 @@ class PleasantHabitsTest(APITestCase):
     def test_pleasant_habits_list(self):
         url = reverse('habits:pl_habits-list')
         response = self.client.get(url)
-        data = response.json()
         self.assertEqual(response.status_code, status.HTTP_200_OK)
 
     def test_pleasant_habits_create(self):
@@ -60,8 +59,8 @@ class HealthyHabitsTest(APITestCase):
 
     def setUp(self):
         self.user = CustomUser.objects.create(username='test', email="test@test.ru", password='123')
-        self.pleasant = PleasantHabits.objects.create(action="Пить кофе с конфеткой", habit_award=True, publicity=False,
-                                                      owner=self.user)
+        self.pleasant = PleasantHabits.objects.create(action="Пить кофе с конфеткой", habit_award=True,
+                                                      publicity=False, owner=self.user)
         self.healthy = HealthyHabits.objects.create(location="Дома", time="2027-12-12 11:44:59",
                                                     action="Делать уборку2", pleasant_habits=self.pleasant,
                                                     period_days=1,
@@ -78,7 +77,6 @@ class HealthyHabitsTest(APITestCase):
     def test_healthy_habits_list(self):
         url = reverse('habits:heal_habits_list')
         response = self.client.get(url)
-        data = response.json()
         self.assertEqual(response.status_code, status.HTTP_200_OK)
 
     def test_healthy_habits_create(self):
