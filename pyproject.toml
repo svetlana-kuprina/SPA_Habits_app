@@ -2,7 +2,7 @@
 name = "spa-habits-app"
 version = "0.1.0"
 description = ""
-authors = ["Your Name <you@example.com>"]
+authors = ["kupsveta@rambler.ru"]
 readme = "README.md"
 
 [tool.poetry.dependencies]
@@ -36,6 +36,7 @@ celery = "^5.6.3"
 django-celery-beat = "^2.9.0"
 pillow = "^12.2.0"
 eventlet = "^0.41.0"
+djangorestframework-stubs = "^3.17.0"
 
 
 [build-system]
