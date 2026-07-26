@@ -160,7 +160,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0  # Загружаем всю историю
-          ref: Feature/homeworke_33       # Явно указываем ветку
+          ref: Coursework-8       # Явно указываем ветку
 
       - name: Copy project files to server
         run: |
