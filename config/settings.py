@@ -127,7 +127,7 @@ USE_TZ = True
 STATIC_URL = "static/"
 MEDIA_URL = "/media/"
 MEDIA_ROOT = os.path.join(BASE_DIR, "media")
-
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles') #куда отдаем статику
 STATICFILES_DIRS = [
 
 BASE_DIR / "static",
@@ -171,7 +171,7 @@ if CACHES_ENABLED:
     CACHES = {
     'default': {
         'BACKEND': 'django.core.cache.backends.redis.RedisCache',
-        'LOCATION': 'redis://127.0.0.1:6379/1',
+        'LOCATION': 'redis://redis:6379/1',
         }
     }
 
