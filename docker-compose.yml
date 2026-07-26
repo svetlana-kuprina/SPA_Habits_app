@@ -74,7 +74,7 @@ services:
     env_file:
       - .env
     environment:
-      - DB_HOST=db
+      - DATABASE_HOST=db
     volumes:
       - .:/code
     depends_on:
@@ -90,7 +90,7 @@ services:
       env_file:
         - .env
       environment:
-        - DB_HOST=db
+        - DATABASE_HOST=db
       volumes:
         - .:/code
       depends_on:

@@ -222,5 +222,20 @@ jobs:
                 
                 # Запускаем с новым образом
                 docker compose up -d --build
+                
+                # Ожидаем запуска контейнеров
+                echo "Waiting for containers to start..."
+                sleep 10
+                
+                # Проверка состояния контейнеров
+                echo "Checking container status..."
+                CONTAINER_STATUS=$(docker compose ps --format "table {{.Name}}\t{{.Status}}")
+                echo "$CONTAINER_STATUS"
+          
+                 # Проверка доступности приложения через curl
+                echo "Checking application availability..."
+                MAX_RETRIES=30
+                RETRY_INTERVAL=5
+                APP_URL="http://158.160.194.96/admin/"
           
               EOFSSH
